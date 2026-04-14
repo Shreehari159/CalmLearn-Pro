@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #23A859;
+    --color-secondary: #ffffff;
+    --color-success: #22C55E;
+    --color-dark-bg: #000000;
+    --color-tks-green: #23A859;
+    --color-sea-blue: #23A859;
+    --color-lavender: #a855f7;
+    --color-indigo-deep: #111111;
+}
+
+:root {
+    --font-inter: 'Inter', sans-serif;
+    --radius-3xl: 1.5rem;
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    --tks-green: #23A859;
+    --tks-black: #000000;
+    --tks-dark: #0a0a0a;
+    --tks-dark2: #111111;
+    --tks-gray: #f5f5f5;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    background: #000000;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== TKS-Style Glassmorphism (Auth / Dashboard pages) ===== */
+.glass-premium {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-premium);
+    border-radius: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-premium:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(35, 168, 89, 0.25);
+}
+
+/* TKS Dark Glass (Sidebar, Navbar) */
+.glass-morphism {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ===== 3D Cards ===== */
+.card-3d-premium {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.card-3d-content {
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d-premium:hover .card-3d-content {
+    transform: translateZ(20px) rotateX(2deg) rotateY(-2deg);
+}
+
+/* ===== Glow Effects ===== */
+.glow-primary {
+    box-shadow: 0 0 40px rgba(35, 168, 89, 0.35);
+}
+
+.glow-secondary {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.glow-text {
+    text-shadow: 0 0 30px rgba(35, 168, 89, 0.5);
+}
+
+/* ===== Buttons ===== */
+.btn-primary-glow {
+    background: #23A859;
+    box-shadow: 0 10px 30px -5px rgba(35, 168, 89, 0.4);
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.btn-primary-glow:hover {
+    transform: translateY(-2px);
+    background: #1d9450;
+    box-shadow: 0 20px 40px -5px rgba(35, 168, 89, 0.55);
+}
+
+/* TKS Green Button */
+.btn-tks-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #23A859;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-tks-green:hover {
+    background-color: #1d9450;
+    transform: translateY(-1px);
+}
+
+/* ===== Marquee / Ticker ===== */
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* ===== Float Animation ===== */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+.animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ===== Gradient Background (Legacy / Dashboard) ===== */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.bg-animate-gradient {
+    background: linear-gradient(-45deg, #23A859, #111111, #0a0a0a, #000000);
+    background-size: 400% 400%;
+    animation: gradient-shift 18s ease infinite;
+}
+
+/* ===== GlassCard component ===== */
+.bg-gradient-premium {
+    background: linear-gradient(135deg, #23A859 0%, #1d9450 100%);
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(35, 168, 89, 0.35);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(35, 168, 89, 0.55);
+}
+
+/* ===== Utility: Selection Highlight ===== */
+::selection {
+    background: rgba(35, 168, 89, 0.25);
+    color: white;
+}
+
+/* ===== TKS Section Separators ===== */
+.tks-section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* ===== Fade-in animation ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.duration-1000 {
+    animation-duration: 1s;
+}
+
+/* ===== Loading spinner ===== */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
